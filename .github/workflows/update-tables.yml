@@ -1,12 +1,18 @@
+# TEMPORADA 2026 ENCERRADA: o agendamento foi DESLIGADO em 01/01/2027. Desde 04/12/2026
+# nenhuma execução trouxe resultado novo (a CBF não republicou mais as Tabelas Detalhadas).
+# O disparo manual continua disponível e faz o mesmo de antes: Actions › Run workflow, ou o
+# botão "📡 Atualizar" do app.
+#
+# Para religar, devolva ao bloco "on:" o agendamento que rodava durante a temporada:
+#   schedule:
+#     # Segunda 14:00 UTC (11:00 BRT) e sexta 09:00 UTC (06:00 BRT) — a CBF atualiza as
+#     # Tabelas Detalhadas ao longo da semana; segunda pega a rodada do fim de semana (às 11h
+#     # a republicação de segunda de manhã já entrou), sexta a de meio de semana.
+#     - cron: '0 14 * * 1'
+#     - cron: '0 9 * * 5'
 name: Update from CBF tables
 
 on:
-  schedule:
-    # Segunda 14:00 UTC (11:00 BRT) e sexta 09:00 UTC (06:00 BRT) — a CBF atualiza as
-    # Tabelas Detalhadas ao longo da semana; segunda pega a rodada do fim de semana (às 11h
-    # a republicação de segunda de manhã já entrou), sexta a de meio de semana.
-    - cron: '0 14 * * 1'
-    - cron: '0 9 * * 5'
   workflow_dispatch:
     inputs:
       force_refresh:

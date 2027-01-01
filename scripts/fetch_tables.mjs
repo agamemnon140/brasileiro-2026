@@ -624,7 +624,14 @@ async function loadPdfCache() {
   } catch { return {}; }
 }
 
+// So grava quando alguma URL mudou. Regravar sempre trocava apenas o "updated_at", e a
+// Action commitava essa data como "update results.json" em toda execucao sem novidade
+// (8 commits assim entre 08/12/2026 e 01/01/2027). "updated_at" passa a ser a data da
+// ultima troca de URL, nao a da ultima execucao.
 async function savePdfCache(urls) {
+  const antes = await loadPdfCache();
+  const chaves = new Set([...Object.keys(antes), ...Object.keys(urls)]);
+  if ([...chaves].every((k) => antes[k] === urls[k])) return;
   await writeFile(PDF_CACHE_PATH, JSON.stringify({ updated_at: new Date().toISOString(), urls }, null, 2) + '\n', 'utf8');
 }
 
